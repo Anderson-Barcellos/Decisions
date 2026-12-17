@@ -1,0 +1,6 @@
+{
+  "name": "Prumo + TRAMA",
+  "description": "Caderno integrado de escrita com atribuição verificável de fontes (Prumo) e sessões estruturadas ou livres de estudo e transferência (TRAMA).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

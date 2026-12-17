@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #EEF3F8;
+    background-image:
+      radial-gradient(at 12% 8%, rgba(191, 219, 254, 0.55) 0px, transparent 48%),
+      radial-gradient(at 88% 12%, rgba(204, 251, 241, 0.45) 0px, transparent 46%),
+      radial-gradient(at 52% 92%, rgba(226, 232, 240, 0.65) 0px, transparent 55%);
+    background-attachment: fixed;
+    color: #0F172A;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Refined frosted-glass surfaces (WCAG AA contrast with single-elevation restraint) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 30px -14px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(203, 213, 225, 0.62);
+}
+
+.glass-header {
+  background: rgba(248, 251, 255, 0.78);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.68);
+}
+
+/* Distinct accessible underline patterns for Prumo findings (never color-only) */
+.prumo-mark {
+  border-radius: 2px;
+  padding: 1px 2px;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.prumo-mark-certeza {
+  text-decoration: underline dashed #B45309;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  background-color: rgba(254, 243, 199, 0.45);
+}
+
+.prumo-mark-certeza:hover,
+.prumo-mark-certeza[data-active="true"] {
+  background-color: rgba(253, 230, 138, 0.75);
+}
+
+.prumo-mark-conflito {
+  text-decoration: underline wavy #BE123C;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  background-color: rgba(255, 228, 230, 0.5);
+}
+
+.prumo-mark-conflito:hover,
+.prumo-mark-conflito[data-active="true"] {
+  background-color: rgba(254, 205, 211, 0.8);
+}
+
+.prumo-mark-omissao {
+  text-decoration: underline dotted #4338CA;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  background-color: rgba(224, 231, 255, 0.5);
+}
+
+.prumo-mark-omissao:hover,
+.prumo-mark-omissao[data-active="true"] {
+  background-color: rgba(199, 210, 254, 0.8);
+}
+
+.prumo-mark-apoio {
+  text-decoration: underline solid #047857;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  background-color: rgba(209, 250, 229, 0.4);
+}
+
+.prumo-mark-apoio:hover,
+.prumo-mark-apoio[data-active="true"] {
+  background-color: rgba(167, 243, 208, 0.7);
+}
+
+.prumo-mark-mantido {
+  text-decoration: underline dotted #78716C;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
